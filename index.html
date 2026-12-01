@@ -4,7 +4,7 @@
 <title>Instalaciones Fibla | Seguretat i protecció</title><link rel="stylesheet" href="style.css"></head>
 <body><div class="topline"></div>
 <header><div class="container header"><a class="brand" href="index.html"><img src="img/logos.png" alt="Instalaciones Fibla i Tecalsa"><small>SISTEMES DE<br><span>SEGURETAT</span></small></a>
-<nav><a href="#serveis">Serveis</a><a href="#nosaltres">Nosaltres</a><a href="#contacte">Contacte</a></nav><a class="btn" href="#contacte">Parlem? →</a></div></header>
+<nav><a href="#serveis">Serveis</a><a href="#nosaltres">Nosaltres</a><a href="#calculadora">Pressupostos</a><a href="#contacte">Contacte</a></nav><a class="btn" href="#contacte">Parlem? →</a></div></header>
 <main>
 <section class="hero"><div class="container hero-grid"><div><p class="kicker">Seguretat i protecció</p><h1>Protegim el que<br><span>més t'importa.</span></h1>
 <p class="lead">Solucions de seguretat per a habitatges, negocis i empreses. Protecció adaptada a cada espai i a les necessitats de cada client.</p>
@@ -24,6 +24,59 @@
 <div class="features"><article class="feature"><strong>01</strong><h3>Experiència</h3><p>Solucions per a diferents tipus d'instal·lacions.</p></article><article class="feature"><strong>02</strong><h3>Confiança</h3><p>La seguretat dels clients és una prioritat.</p></article><article class="feature"><strong>03</strong><h3>Qualitat</h3><p>Sistemes adaptats a cada necessitat.</p></article></div></div></section>
 <section id="nosaltres" class="section white about"><div class="container"><p class="kicker">Sobre nosaltres</p><div class="heading" style="margin-bottom:15px"><h2>Una empresa pensada per protegir</h2></div><p class="about-copy">A Instalaciones Fibla treballem per oferir sistemes de seguretat adaptats a les necessitats de cada client. Disposem de solucions relacionades amb les alarmes, la videovigilància, el control d'accessos, la protecció contra incendis i el manteniment dels sistemes.</p></div></section>
 
+
+<section id="calculadora" class="section budget-section">
+  <div class="container">
+    <div class="budget-heading">
+      <p class="kicker">PRESSUPOST PERSONALITZAT</p>
+      <h2>Calcula el teu pressupost</h2>
+      <p>Selecciona els serveis que necessites i obtén una estimació orientativa al moment.</p>
+    </div>
+
+    <div class="budget-layout">
+      <div class="budget-options">
+        <h3>01. Selecciona els serveis</h3>
+        <div class="budget-services">
+          <label class="budget-service"><input type="checkbox" class="service-check" value="Alarmes" data-price="650"><span><strong>Sistemes d'alarmes</strong><small>Des de 650 €</small></span></label>
+          <label class="budget-service"><input type="checkbox" class="service-check" value="Videovigilància" data-price="950"><span><strong>Videovigilància</strong><small>Des de 950 €</small></span></label>
+          <label class="budget-service"><input type="checkbox" class="service-check" value="Control d'accessos" data-price="750"><span><strong>Control d'accessos</strong><small>Des de 750 €</small></span></label>
+          <label class="budget-service"><input type="checkbox" class="service-check" value="Protecció contra incendis" data-price="850"><span><strong>Protecció contra incendis</strong><small>Des de 850 €</small></span></label>
+        </div>
+
+        <h3>02. Tipus d'instal·lació</h3>
+        <select id="budget-type" class="budget-select">
+          <option value="1">Habitatge particular</option>
+          <option value="1.35">Empresa o negoci</option>
+        </select>
+
+        <h3>03. Mida de la instal·lació</h3>
+        <select id="budget-size" class="budget-select">
+          <option value="1">Petita (fins a 100 m²)</option>
+          <option value="1.5">Mitjana (100 - 300 m²)</option>
+          <option value="2.2">Gran (més de 300 m²)</option>
+        </select>
+
+        <h3>04. Serveis addicionals</h3>
+        <label class="budget-extra"><input type="checkbox" id="budget-maintenance"><span>Manteniment inicial<small>Suplement estimat de 250 €</small></span></label>
+      </div>
+
+      <aside class="budget-result" aria-live="polite">
+        <div class="result-top"><span>INSTALACIONES FIBLA</span><p>EL TEU PRESSUPOST ESTIMAT</p></div>
+        <div class="result-total"><small>TOTAL AMB IVA</small><h2 id="budget-total">0,00 €</h2></div>
+        <div class="result-details">
+          <div><span>Serveis seleccionats</span><strong id="budget-services-count">0</strong></div>
+          <div><span>Preu base</span><strong id="budget-base">0,00 €</strong></div>
+          <div><span>IVA estimat (21%)</span><strong id="budget-vat">0,00 €</strong></div>
+          <div class="result-final"><span>Total</span><strong id="budget-total-small">0,00 €</strong></div>
+        </div>
+        <button type="button" id="budget-send" class="btn budget-button">Sol·licitar aquest pressupost →</button>
+        <p class="budget-note">* Preus d'exemple i orientatius. El pressupost definitiu dependrà de les característiques de la instal·lació i de la valoració de l'empresa.</p>
+        <p id="budget-error" class="budget-error" role="alert"></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
 <section id="solicitud" class="section request-section">
   <div class="container">
     <div class="request-card">
@@ -32,7 +85,8 @@
         <h2>Sol·licita un pressupost</h2>
         <p>Omple el formulari i explica'ns què necessites. Ens posarem en contacte amb tu.</p>
       </div>
-      <form id="request-form" action="https://formsubmit.co/gfiblap25@institutulldecona.cat" method="POST">
+      <form id="request-form" class="request-form" action="https://formsubmit.co/gfiblap25@institutulldecona.cat" method="POST">
+        <input type="hidden" id="presupuesto-hidden" name="Presupuesto estimat">
         <input type="hidden" name="_subject" value="Nova sol·licitud de pressupost - Instalaciones Fibla">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
@@ -69,12 +123,12 @@
           <label for="servei">Tipus de servei <span>*</span></label>
           <select id="servei" name="Tipus de servei" required>
             <option value="">Selecciona un servei</option>
-            <option>Alarmes</option>
-            <option>Videovigilància (CCTV)</option>
-            <option>Control d'accessos</option>
-            <option>Protecció contra incendis</option>
-            <option>Manteniment</option>
-            <option>Altres consultes</option>
+            <option value="Alarmes">Alarmes</option>
+            <option value="Videovigilància">Videovigilància (CCTV)</option>
+            <option value="Control d'accessos">Control d'accessos</option>
+            <option value="Protecció contra incendis">Protecció contra incendis</option>
+            <option value="Manteniment">Manteniment</option>
+            <option value="Altres consultes">Altres consultes</option>
           </select>
         </div>
         <div class="form-field form-message">
@@ -99,6 +153,7 @@
 <tr><td><a href="https://tecalsa.net/" target="_blank" rel="noopener">Tecalsa ↗</a></td><td>Pàgina web de Tecalsa.</td></tr></tbody></table></div></section>
 </main><footer><div class="footer-brand">INSTALACIONES <span>FIBLA</span></div><p>Sistemes de seguretat · Alarmes · Videovigilància · Control d'accessos · Incendis</p><p class="copy">© 2026 Instalaciones Fibla. Tots els drets reservats.</p></footer>
 <script>
+// VALIDACIO DEL FORMULARI: comprova que els dos correus coincideixin.
 document.getElementById("request-form").addEventListener("submit", function (event) {
   const email = document.getElementById("email");
   const confirmEmail = document.getElementById("email-confirm");
@@ -112,6 +167,78 @@ document.getElementById("request-form").addEventListener("submit", function (eve
   }
   error.textContent = "";
 });
+
+// CALCULADORA AUTOMATICA DE PRESSUPOSTOS.
+const budgetChecks = document.querySelectorAll(".service-check");
+const budgetType = document.getElementById("budget-type");
+const budgetSize = document.getElementById("budget-size");
+const budgetMaintenance = document.getElementById("budget-maintenance");
+const budgetError = document.getElementById("budget-error");
+
+function euros(value) {
+  return value.toLocaleString("ca-ES", { style: "currency", currency: "EUR" });
+}
+
+function calculateBudget() {
+  const selectedServices = [];
+  let base = 0;
+
+  budgetChecks.forEach(function (check) {
+    if (check.checked) {
+      base += Number(check.dataset.price);
+      selectedServices.push(check.value);
+    }
+  });
+
+  base = base * Number(budgetType.value) * Number(budgetSize.value);
+  if (budgetMaintenance.checked) base += 250;
+
+  const vat = base * 0.21;
+  const total = base + vat;
+
+  document.getElementById("budget-services-count").textContent = selectedServices.length;
+  document.getElementById("budget-base").textContent = euros(base);
+  document.getElementById("budget-vat").textContent = euros(vat);
+  document.getElementById("budget-total").textContent = euros(total);
+  document.getElementById("budget-total-small").textContent = euros(total);
+
+  return { services: selectedServices, base: base, vat: vat, total: total };
+}
+
+budgetChecks.forEach(function (check) { check.addEventListener("change", calculateBudget); });
+budgetType.addEventListener("change", calculateBudget);
+budgetSize.addEventListener("change", calculateBudget);
+budgetMaintenance.addEventListener("change", calculateBudget);
+
+document.getElementById("budget-send").addEventListener("click", function () {
+  const result = calculateBudget();
+
+  if (result.services.length === 0) {
+    budgetError.textContent = "Selecciona almenys un servei per continuar.";
+    return;
+  }
+
+  budgetError.textContent = "";
+  const message =
+    "SOL·LICITUD DE PRESSUPOST AUTOMÀTIC\n\n" +
+    "Serveis: " + result.services.join(", ") + "\n" +
+    "Tipus d'instal·lació: " + budgetType.options[budgetType.selectedIndex].text + "\n" +
+    "Mida: " + budgetSize.options[budgetSize.selectedIndex].text + "\n" +
+    "Manteniment: " + (budgetMaintenance.checked ? "Sí" : "No") + "\n\n" +
+    "Preu base: " + euros(result.base) + "\n" +
+    "IVA estimat (21%): " + euros(result.vat) + "\n" +
+    "TOTAL ESTIMAT: " + euros(result.total);
+
+  document.getElementById("missatge").value = message;
+  document.getElementById("presupuesto-hidden").value = euros(result.total);
+
+  const serviceSelect = document.getElementById("servei");
+  serviceSelect.value = result.services.length === 1 ? result.services[0] : "Altres consultes";
+
+  document.getElementById("solicitud").scrollIntoView({ behavior: "smooth" });
+});
+
+calculateBudget();
 </script>
 
 </body></html>
